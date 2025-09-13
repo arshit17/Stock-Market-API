@@ -1,0 +1,239 @@
+{
+	"info": {
+		"_postman_id": "4e2d5f31-fd27-4396-9d97-0786e1ed19b7",
+		"name": "Stock Rewards API Collection",
+		"description": "API testing collection for Stock Rewards System with all 4 endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "36849633"
+	},
+	"item": [
+		{
+			"name": "1. POST /reward",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"userId\": \"user123\",\r\n    \"stockSymbol\": \"RELIANCE\",\r\n    \"quantity\": 2.5,\r\n    \"stockPrice\": 1400\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/reward",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"reward"
+					]
+				},
+				"description": "Add a new stock reward for a user"
+			},
+			"response": []
+		},
+		{
+			"name": "2. POST /reward - TCS",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"userId\": \"user123\",\r\n    \"stockSymbol\": \"TCS\",\r\n    \"quantity\": 1.0,\r\n    \"stockPrice\": 3650\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/reward",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"reward"
+					]
+				},
+				"description": "Add another reward for testing"
+			},
+			"response": []
+		},
+		{
+			"name": "3. GET /today-stocks/user123",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/today-stocks/user123",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"today-stocks",
+						"user123"
+					]
+				},
+				"description": "Get all stock rewards for user123 from today"
+			},
+			"response": []
+		},
+		{
+			"name": "4. GET /today-stocks/user456",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/today-stocks/user456",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"today-stocks",
+						"user456"
+					]
+				},
+				"description": "Get today's stock rewards for user456"
+			},
+			"response": []
+		},
+		{
+			"name": "5. GET /historical-inr/user123",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/historical-inr/user123",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"historical-inr",
+						"user123"
+					]
+				},
+				"description": "Get historical INR values for user123's portfolio"
+			},
+			"response": []
+		},
+		{
+			"name": "6. GET /historical-inr/user456",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/historical-inr/user456",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"historical-inr",
+						"user456"
+					]
+				},
+				"description": "Get historical INR values for user456"
+			},
+			"response": []
+		},
+		{
+			"name": "7. GET /stats/user123",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/stats/user123",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"stats",
+						"user123"
+					]
+				},
+				"description": "Get user statistics - today's rewards and current portfolio value"
+			},
+			"response": []
+		},
+		{
+			"name": "8. GET /stats/user456",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/stats/user456",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"stats",
+						"user456"
+					]
+				},
+				"description": "Get statistics for user456"
+			},
+			"response": []
+		},
+		{
+			"name": "9. Error Test - Missing Fields",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"userId\": \"user123\",\r\n    \"stockSymbol\": \"RELIANCE\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/reward",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"reward"
+					]
+				},
+				"description": "Test error handling - missing quantity and stockPrice"
+			},
+			"response": []
+		}
+	]
+}
